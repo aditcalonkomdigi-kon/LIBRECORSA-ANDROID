@@ -688,10 +688,10 @@ const LIBRARY_ID_MAX_LENGTH = 64;
 
 /** The graphics defaults the page is prerendered with (no device to ask on the server); see defaultGraphicsSettings */
 export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
-  quality: "high",
-  renderScale: 1,
+  quality: "low",
+  renderScale: 0.60,
   driverBody: false,
-  autoQuality: true,
+  autoQuality: false,
   autoQualityMinScale: RENDER_SCALE_FLOOR,
   fpsCap: 0,
   sharpLow: false,
@@ -722,7 +722,7 @@ export function defaultGraphicsSettings(): GraphicsSettings {
     // Mobile-first preset: Low keeps live reflections, bloom, MSAA and sun shadows off.
     // Start at 75% render resolution; adaptive quality may step down to the 60% floor.
     quality: touch ? "low" : DEFAULT_GRAPHICS_SETTINGS.quality,
-    renderScale: touch ? 0.75 : DEFAULT_GRAPHICS_SETTINGS.renderScale,
+    renderScale: touch ? 0.60 : DEFAULT_GRAPHICS_SETTINGS.renderScale,
     sharpen: touch,
   };
 }
