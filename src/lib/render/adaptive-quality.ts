@@ -333,7 +333,8 @@ export function presetPlan(quality: GraphicsQuality, renderScale: number, opts?:
     softShadows: !touch && quality === "high" && lightingOn("pcss"),
     sharpLow: opts?.sharpLow ?? false,
     sharpen: opts?.sharpen ?? false,
-    ...(opts?.weakGpu ? { stretch: true } : {}),
+    ...(opts?.weakGpu || (touch && quality === "low") ? { stretch: true } : {}),
+    ...(touch && quality === "low" ? { halfMirrors: true, farCars: true, shortScenery: true } : {}),
   };
 }
 
