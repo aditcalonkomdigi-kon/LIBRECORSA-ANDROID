@@ -691,7 +691,7 @@ export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
   quality: "low",
   renderScale: 0.60,
   driverBody: false,
-  autoQuality: false,
+  autoQuality: true,
   autoQualityMinScale: RENDER_SCALE_FLOOR,
   fpsCap: 0,
   sharpLow: false,
