@@ -836,6 +836,7 @@ export const SPOTTER_DEFAULT_OFF_V2_KEY = "bugesera.spotter_default_off_v2";
  * same there: both move. Touch saves are left alone (on was their default, so off was the player's own)
  */
 export const AUTO_QUALITY_ON_V2_KEY = "bugesera.auto_quality_on_v2";
+const ANDROID_PERF_V1_KEY = "bugesera.android_perf_v1";
 /**
  * Set once a belt or gear wheel's minimum force started at 5 % (4 Dec 2026, `WHEEL_TYPE_MIN_FORCE`): an older save with
  * such a wheel still at the old 0 % default is moved to it once. The old default and a player's own 0 look the same
@@ -1414,6 +1415,7 @@ export function loadPlayerSettings(): PlayerSettings {
   let rawProfile: unknown = undefined;
   try {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+    const androidPerfV1 = localStorage.getItem(ANDROID_PERF_V1_KEY) === "1";
     const polarityV2 = localStorage.getItem(FFB_POLARITY_V2_KEY) === "1";
     const spotterOffV2 = localStorage.getItem(SPOTTER_DEFAULT_OFF_V2_KEY) === "1";
     const autoQualityV2 = localStorage.getItem(AUTO_QUALITY_ON_V2_KEY) === "1";
@@ -1424,6 +1426,15 @@ export function loadPlayerSettings(): PlayerSettings {
       rawProfile = isObj(json) ? json.profile : undefined;
       settings = parsePlayerSettings(json);
       let migrated = false;
+      if (!androidPerfV1 && mobileClassGpu()) {
+        const graphics: GraphicsSettings = { ...settings.graphics, quality: "low", renderScale: 0.60, autoQuality: true, fpsCap: 30, sharpen: false, sharpLow: false, driverBody: false };
+        settings = { ...settings, graphics, hud: { ...settings.hud, showFps: true } };
+        if (isObj(json)) {
+          json.graphics = graphics;
+          json.hud = { ...(isObj(json.hud) ? json.hud : {}), showFps: true };
+          migrated = true;
+        }
+      }
       if (!polarityV2 && settings.wheel.ffbInvert) {
         settings = { ...settings, wheel: { ...settings.wheel, ffbInvert: false } };
         if (isObj(json) && isObj(json.wheel)) {
@@ -1467,6 +1478,7 @@ export function loadPlayerSettings(): PlayerSettings {
       }
     }
     // Only after the migrated settings are stored (a failed write above skips it); nothing to migrate otherwise
+    if (!androidPerfV1 && mobileClassGpu()) localStorage.setItem(ANDROID_PERF_V1_KEY, "1");
     if (!polarityV2) localStorage.setItem(FFB_POLARITY_V2_KEY, "1");
     if (!spotterOffV2) localStorage.setItem(SPOTTER_DEFAULT_OFF_V2_KEY, "1");
     if (!autoQualityV2) localStorage.setItem(AUTO_QUALITY_ON_V2_KEY, "1");
