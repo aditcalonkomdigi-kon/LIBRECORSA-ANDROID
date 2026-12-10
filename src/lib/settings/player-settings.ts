@@ -668,7 +668,7 @@ export const DEFAULT_HUD_SETTINGS: HudSettings = {
   boardWidget: "lapEnd",
   showPlayerNames: true,
   engineeringTelemetry: false,
-  showFps: false,
+  showFps: true,
   preRaceShow: true,
   fullPodium: true,
   raceEventCards: true,
@@ -693,7 +693,7 @@ export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
   driverBody: false,
   autoQuality: true,
   autoQualityMinScale: RENDER_SCALE_FLOOR,
-  fpsCap: 0,
+  fpsCap: 30,
   sharpLow: false,
   sharpen: false,
   upscale: UPSCALE_DEFAULT,
@@ -720,10 +720,10 @@ export function defaultGraphicsSettings(): GraphicsSettings {
   return {
     ...DEFAULT_GRAPHICS_SETTINGS,
     // Mobile-first preset: Low keeps live reflections, bloom, MSAA and sun shadows off.
-    // Start at 75% render resolution; adaptive quality may step down to the 60% floor.
+    // Start at 60% render resolution for the Android performance preset.
     quality: touch ? "low" : DEFAULT_GRAPHICS_SETTINGS.quality,
     renderScale: touch ? 0.60 : DEFAULT_GRAPHICS_SETTINGS.renderScale,
-    sharpen: touch,
+    sharpen: false,
   };
 }
 
