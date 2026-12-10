@@ -200,10 +200,10 @@ export const PROBES = {
 export type LightingFeature = "ao" | "pcss" | "skyfill" | "flood" | "bakedao" | "probes";
 
 /**
- * Features that start off until they're cheap enough (`?light-<name>=on` turns one on). None now: WebGL's floodlights
- * light the car materials alone (flood-lights.ts), a few per cent of a night frame on High and Medium
+ * Android performance build: disable optional lighting effects by default.
+ * Basic scene illumination remains; individual effects can be enabled with URL switches.
  */
-const OFF_BY_DEFAULT: ReadonlySet<LightingFeature> = new Set<LightingFeature>();
+const OFF_BY_DEFAULT: ReadonlySet<LightingFeature> = new Set<LightingFeature>(["ao", "pcss", "skyfill", "flood", "bakedao", "probes"]);
 
 /** A feature's address switch: on unless `?light-<name>=off` (or, for an off-by-default feature, unless `=on`) */
 export function lightingOn(name: LightingFeature): boolean {
